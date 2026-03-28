@@ -145,3 +145,21 @@ class RewardSystem:
 
     def get_score(self):
         return self.score
+    
+###task 4
+
+def is_valid(self, position):
+    """Checks if a position is inside the grid and not an obstacle"""
+    row, col = position
+    
+    # checks bounds
+    if row < 0 or row >= self.grid.shape[0]:
+        return False
+    if col < 0 or col >= self.grid.shape[1]:
+        return False
+    
+    # check obstacle
+    if self.grid[row, col] == 1:
+        return False
+    
+    return True   
