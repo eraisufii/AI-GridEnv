@@ -76,7 +76,7 @@ class GridEnvironment:
         plt.yticks(np.arange(-0.5, 20, 1), [])
         plt.tick_params(axis='both', which='both', length=0)
         
-        plt.title('20x20 Grid Environment (Path Guaranteed)', fontsize=14, pad=20)
+        plt.title('20x20 Grid Environment', fontsize=14, pad=20)
         plt.xlabel('Column', fontsize=11)
         plt.ylabel('Row', fontsize=11)
         
@@ -163,3 +163,25 @@ def is_valid(self, position):
         return False
     
     return True   
+
+###task 5
+
+def get_valid_neighbors(self, position):
+
+    """ Rteturns all valid neighboring positions with no diagonals """
+    row, col = position
+
+    possible_moves = [
+        (row - 1, col),  # UP
+        (row + 1, col),  # DOWN
+        (row, col - 1),  # LEFT
+        (row, col + 1)   # RIGHT
+    ]
+
+    valid_neighbors = []
+
+    for move in possible_moves: 
+        if self.is_valid(move):
+            valid_neighbors.append(move)
+
+    return valid_neighbors
