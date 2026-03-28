@@ -104,3 +104,21 @@ class GridEnvironment:
 if __name__ == "__main__":
     env = GridEnvironment()
     env.render()
+
+
+###task 2
+
+class State:
+    def __init__(self, row, col):
+        self.row = row
+        self.col = col
+
+    def to_tuple(self):
+        return (self.row, self.col)
+
+ACTIONS = [
+    ("UP", (-1, 0)),
+    ("DOWN", (1, 0)),
+    ("LEFT", (0, -1)),
+    ("RIGHT", (0, 1))
+]
