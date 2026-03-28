@@ -122,3 +122,26 @@ ACTIONS = [
     ("LEFT", (0, -1)),
     ("RIGHT", (0, 1))
 ]
+
+###task 3
+
+class RewardSystem:
+    def __init__(self, max_moves=250):
+        self.max_moves = max_moves
+        self.score = max_moves
+        self.moves_made = 0
+
+    def step(self, hit_obstacle=False, reached_goal=False):
+        self.moves_made += 1
+        self.score -= 1  
+
+        if hit_obstacle:
+            self.score -= 5  
+
+        if reached_goal:
+            self.score += 100  
+
+        return self.score
+
+    def get_score(self):
+        return self.score
