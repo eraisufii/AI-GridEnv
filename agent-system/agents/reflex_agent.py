@@ -17,3 +17,36 @@ class ReflexAgent:
             key=lambda x: priority_order.index(x[0])
             
         )
+
+##Task 7
+    def choose_action(self):
+
+        current_pos = self.position.to_tuple()
+        current_distance = abs(current_pos[0] - self.env.goal[0]) + abs(current_pos[1] - self.env.goal[1])
+
+        best_move = None
+        best_distance = current_distance
+        fallback = None
+
+        for name, (dr, dc) in self.ordered_actions:
+            new_row = self.position.row + dr
+            new_col = self.position.col + dc
+            new_pos = (new_row, new_col)
+
+            if not self.env.is_valid(new_pos):
+                continue
+
+            if self.prev_position and new_pos == self.prev_position.to_tuple():
+                continue
+
+            new_distance = abs(new_row - self.env.goal[0]) + abs(new_col - self.env.goal[1])
+
+            if new_distance < best_distance:
+                best_distance = new_distance
+                best_move = State(new_row, new_col)
+
+            if fallback is None:
+                fallback = State(new_row, new_col)
+
+     
+        return best_move if best_move else (fallback if fallback else self.position)
