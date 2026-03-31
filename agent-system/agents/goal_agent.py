@@ -95,3 +95,20 @@ class GBAgent:
 
     def render_step(self):
         self.env.update_visualization(self.position.to_tuple())
+
+    # task 14: run method
+    def run(self, visualize=True):
+        if visualize:
+            self.env.setup_visualization()
+
+        while not self.reached_goal and self.reward_system.moves_made < self.reward_system.max_moves:
+            moved = self.move()
+            if not moved:
+                break
+
+            if visualize:
+                self.render_step()
+
+        if visualize:
+            self.env.update_visualization(self.position.to_tuple())
+            plt.show()
