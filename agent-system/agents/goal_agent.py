@@ -66,4 +66,32 @@ class GBAgent:
         self.path_index = 0
         return True
     
-    
+     # task 13: movement using BFS
+    def move(self):
+        if not self.path or self.path_index >= len(self.path):
+            if not self.plan_path():
+                return False
+
+        next_state = self.path[self.path_index]
+
+        if not self.env.is_valid(next_state.to_tuple()):
+            print("Blocked → replanning")
+            self.path = []
+            return False
+
+        self.position = next_state
+        self.path_index += 1
+        self.steps += 1
+
+        if self.position.to_tuple() == self.goal:
+            self.reached_goal = True
+
+        self.reward_system.step(
+            hit_obstacle=False,
+            reached_goal=self.reached_goal
+        )
+
+        return True
+
+    def render_step(self):
+        self.env.update_visualization(self.position.to_tuple())
