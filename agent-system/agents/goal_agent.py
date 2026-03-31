@@ -113,10 +113,3 @@ class GBAgent:
             self.env.update_visualization(self.position.to_tuple())
             plt.show()
     
-    # task 15: performance evaluation
-    def get_performance(self):
-        return {
-            "steps": self.reward_system.moves_made,
-            "score": self.reward_system.get_score(),
-            "reached_goal": self.reached_goal
-        }
