@@ -120,3 +120,4 @@ class GBAgent:
             "score": self.reward_system.get_score(),
             "reached_goal": self.reached_goal
         }
+        }
