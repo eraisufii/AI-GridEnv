@@ -50,3 +50,24 @@ class ReflexAgent:
 
      
         return best_move if best_move else (fallback if fallback else self.position)
+
+    def move(self):
+        new_state = self.choose_action()
+
+        new_pos_tuple = new_state.to_tuple()
+
+        if not self.env.is_valid(new_pos_tuple):
+            hit_obstacle = True
+        else:
+            hit_obstacle = False
+            self.prev_position = self.position
+            self.position = new_state
+
+
+        if self.position.to_tuple() == self.env.goal:
+            self.reached_goal = True
+
+        self.reward_system.step(
+            hit_obstacle=hit_obstacle,
+            reached_goal=self.reached_goal
+        )
