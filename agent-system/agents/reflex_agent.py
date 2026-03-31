@@ -51,6 +51,8 @@ class ReflexAgent:
      
         return best_move if best_move else (fallback if fallback else self.position)
 
+
+##Task 8
     def move(self):
         new_state = self.choose_action()
 
@@ -71,3 +73,28 @@ class ReflexAgent:
             hit_obstacle=hit_obstacle,
             reached_goal=self.reached_goal
         )
+
+
+
+##Task  9
+    def render_step(self):
+        self.env.update_visualization(self.position.to_tuple())
+
+    def run(self, visualize=True):
+        if visualize:
+            self.env.setup_visualization()
+
+        while self.reward_system.moves_made < self.reward_system.max_moves:
+            self.move()
+
+            if visualize:
+                self.render_step()
+
+            if self.reached_goal:
+                break
+
+     
+     
+        if visualize:
+            self.env.update_visualization(self.position.to_tuple())
+            plt.show()
