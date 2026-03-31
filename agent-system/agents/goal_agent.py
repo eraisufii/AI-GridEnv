@@ -40,3 +40,30 @@ def bfs(start, goal, env):
 
 def tuple_to_state(pos):
     return State(pos[0], pos[1])
+
+# task 11: implement goal-based agent
+class GBAgent:
+    def __init__(self, env: GridEnvironment):
+        self.env = env
+        self.position = State(env.start[0], env.start[1])
+        self.goal = env.goal
+
+        self.reward_system = RewardSystem()
+
+        self.path = []
+        self.path_index = 0
+        self.reached_goal = False
+        self.steps = 0
+
+    def plan_path(self):
+        path = bfs(self.position.to_tuple(), self.goal, self.env)
+
+        if not path:
+            print("No path found")
+            return False
+
+        self.path = [tuple_to_state(p) for p in path]
+        self.path_index = 0
+        return True
+    
+    
