@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 
-
+##task 17
 def plot_steps(file_path="data/results.csv"):
     # loads the CSV file into a DataFrame
     df = pd.read_csv(file_path)
@@ -33,3 +33,38 @@ def plot_steps(file_path="data/results.csv"):
 
 
     plt.show()
+
+###task 19
+def plot_success(file_path="data/results.csv"):
+    df = pd.read_csv(file_path)
+
+    agents = df["agent"].unique()
+
+    # create 2 charts side by side
+    fig, axes = plt.subplots(1, 2, figsize=(10, 5))
+
+    colors = ["#4CAFAF", "#F44336"]  
+
+    for ax, agent in zip(axes, agents):
+        data = df[df["agent"] == agent]
+
+        success = data["reached_goal"].sum()
+        failure = len(data) - success
+
+        ax.pie(
+            [success, failure],
+            labels=["Success", "Failure"],
+            colors=colors,
+            startangle=90,
+            wedgeprops={"width": 0.4}
+        )
+
+        ax.set_title(agent)
+
+    fig.legend(["Success", "Failure"], loc="center right")
+
+    fig.suptitle("Success Rate Comparison")
+
+    plt.tight_layout()
+    plt.show()
+    
