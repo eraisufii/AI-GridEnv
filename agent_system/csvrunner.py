@@ -16,6 +16,7 @@ class ExperimentRunner:
 
         for i in range(self.runs):
 
+            # Goal-Based Agent
             env1 = GridEnvironment()
             gb = GBAgent(env1)
             gb.run(visualize=False)
@@ -29,6 +30,7 @@ class ExperimentRunner:
                 "reached_goal": p1["reached_goal"]
             })
 
+            # Reflex Agent
             env2 = GridEnvironment()
             rf = ReflexAgent(env2)
             rf.run(visualize=False)
@@ -42,6 +44,7 @@ class ExperimentRunner:
                 "reached_goal": p2["reached_goal"]
             })
 
+        # saves results for later use
         self.save_results(gb_results, reflex_results)
 
     def save_results(self, gb, rf):
@@ -50,6 +53,7 @@ class ExperimentRunner:
         combined = gb + rf
         file_path = os.path.join("data", "results.csv")
 
+        ##overwrites file each run
         pd.DataFrame(combined).to_csv(file_path, index=False, mode='w')
         print(f"Results saved to {file_path} ")
 
