@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 ##task 17
@@ -68,3 +69,45 @@ def plot_success(file_path="data/results.csv"):
     plt.tight_layout()
     plt.show()
     
+
+##task 18
+def plot_rewards(file_path="data/results.csv"):
+
+    df = pd.read_csv(file_path)
+
+    gb = df[df["agent"] == "GoalBased"].copy()
+    rf = df[df["agent"] == "Reflex"].copy()
+
+    gb["run"] += 1
+    rf["run"] += 1
+
+    gb = gb.sort_values("run")
+    rf = rf.sort_values("run")
+
+    runs = gb["run"].values
+    x = np.arange(len(runs))
+
+    width = 0.25  #bar width
+
+    plt.figure(figsize=(10, 5))
+
+    # Bars
+    plt.bar(x - width/2, gb["score"], width, label="GoalBased")
+    plt.bar(x + width/2, rf["score"], width, label="Reflex")
+
+    plt.ylim(280, 320)
+
+    plt.xlabel("Run")
+    plt.ylabel("Score")
+    plt.title("Reward per Run (Clean View)")
+
+    plt.xticks(x, runs)
+
+    ##styling
+    plt.grid(axis="y", alpha=0.2)
+    plt.legend()
+
+    plt.tight_layout()
+    plt.show()
+
+
