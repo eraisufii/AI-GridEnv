@@ -16,17 +16,17 @@ def main():
    
     plot_steps(file_path)
     plt.show(block=False)
-    plt.pause(3)
+    plt.pause(5)
     plt.close()
 
     plot_rewards(file_path)
     plt.show(block=False)
-    plt.pause(3)
+    plt.pause(5)
     plt.close()
 
     plot_success(file_path)
     plt.show(block=False)
-    plt.pause(3)
+    plt.pause(5)
     plt.close()
 
     plt.ioff()
