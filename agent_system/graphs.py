@@ -99,7 +99,7 @@ def plot_rewards(file_path="data/results.csv"):
 
     plt.xlabel("Run")
     plt.ylabel("Score")
-    plt.title("Reward per Run (Clean View)")
+    plt.title("Reward per Run")
 
     plt.xticks(x, runs)
 
